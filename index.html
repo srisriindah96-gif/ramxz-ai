@@ -570,6 +570,16 @@ function escapeHTML(text) {
     const element = document.createElement('div');
     element.textContent = text;
     return element.innerHTML;
+function generateImage() {
+    const prompt = document.getElementById('imagePrompt').value.trim();
+    const result = document.getElementById('imageResult');
+
+    if (!prompt) {
+        result.textContent = 'Masukkan deskripsi gambar terlebih dahulu.';
+        return;
+    }
+
+    result.textContent = 'Fitur AI Image sedang disiapkan. Generator gambar belum terhubung.';
 }
         // Toast Notification Function
         const toast = document.getElementById('toast');
