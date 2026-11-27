@@ -498,16 +498,21 @@
         return;
     }
 
+    if (menuName === 'AI Image') {
+        openImage();
+        return;
+    }
+
     showToast(`Membuka modul ${menuName}...`);
     openModal(`Fitur ${menuName}`, description);
 }
 
-function openChat() {
-    document.getElementById('chatWindow').classList.remove('hidden');
+function openImage() {
+    document.getElementById('imageWindow').classList.remove('hidden');
 }
 
-function closeChat() {
-    document.getElementById('chatWindow').classList.add('hidden');
+function closeImage() {
+    document.getElementById('imageWindow').classList.add('hidden');
 }
 // RAMXZ AI CHAT - GEMINI CONNECTION
 const chatForm = document.getElementById('chatForm');
