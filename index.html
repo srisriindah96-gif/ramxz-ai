@@ -480,7 +480,63 @@ function openChat() {
 function closeChat() {
     document.getElementById('chatWindow').classList.add('hidden');
 }
+// RAMXZ AI CHAT - GEMINI CONNECTION
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const chatMessages = document.getElementById('chatMessages');
 
+chatForm.addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    const message = chatInput.value.trim();
+    if (!message) return;
+
+    chatMessages.innerHTML += `
+        <div class="bg-blue-900/30 rounded-xl p-4 text-sm text-white">
+            ${escapeHTML(message)}
+        </div>
+    `;
+
+    chatInput.value = '';
+
+    const loading = document.createElement('div');
+    loading.className = 'bg-[#0D121F] rounded-xl p-4 text-sm text-cyan-300';
+    loading.textContent = 'RAMXZ AI sedang berpikir...';
+    chatMessages.appendChild(loading);
+
+    try {
+        const response = await fetch('/api/chat', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ message })
+        });
+
+        const data = await response.json();
+        loading.remove();
+
+        if (!response.ok) {
+            throw new Error(data.error || 'Permintaan gagal.');
+        }
+
+        const reply = document.createElement('div');
+        reply.className = 'bg-[#0D121F] border border-blue-900/40 rounded-xl p-4 text-sm text-gray-200 whitespace-pre-wrap';
+        reply.textContent = data.reply || 'Belum ada jawaban.';
+        chatMessages.appendChild(reply);
+
+    } catch (error) {
+        loading.textContent = 'Gagal: ' + error.message;
+    }
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+});
+
+function escapeHTML(text) {
+    const element = document.createElement('div');
+    element.textContent = text;
+    return element.innerHTML;
+}
         // Toast Notification Function
         const toast = document.getElementById('toast');
         const toastMsg = document.getElementById('toastMsg');
