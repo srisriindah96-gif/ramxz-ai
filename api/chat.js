@@ -43,11 +43,16 @@ export default async function handler(req, res) {
     return res.status(200).json({
       reply: response.text || "",
     });
-  } catch (error) {
-    console.error("Error di /api/chat:", error);
+    } catch (error) {
+    console.error("Gemini API Error:", JSON.stringify({
+      message: error?.message,
+      status: error?.status,
+      code: error?.code,
+      details: error?.error
+    }));
+
     return res.status(500).json({
       error: "Gagal memproses permintaan ke Gemini API.",
-      detail: error?.message || "Unknown error",
+      detail: error?.message || "Unknown error"
     });
   }
-}
