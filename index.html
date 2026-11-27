@@ -382,6 +382,35 @@
     </button>  
 </form>
 
+<!-- RAMXZ AI IMAGE WINDOW -->
+<div id="imageWindow" class="hidden fixed inset-0 z-[60] bg-[#05070E] flex flex-col">
+    <header class="flex items-center justify-between p-4 border-b border-blue-900/40">
+        <div>
+            <h2 class="text-lg font-bold text-cyan-400">RAMXZ AI IMAGE</h2>
+            <p class="text-xs text-gray-400">AI Image Generator</p>
+        </div>
+        <button onclick="closeImage()" class="text-white px-3 py-2 rounded-lg bg-blue-900/40">
+            Tutup
+        </button>
+    </header>
+
+    <div class="flex-1 overflow-y-auto p-5">
+        <label class="block text-white text-sm mb-2">Deskripsi gambar</label>
+        <textarea id="imagePrompt"
+            placeholder="Contoh: Seekor kucing lucu bergaya kartun 3D..."
+            class="w-full h-32 bg-[#0D121F] border border-blue-900/50 rounded-xl p-4 text-white outline-none focus:border-cyan-400"></textarea>
+
+        <button onclick="generateImage()"
+            class="w-full mt-4 bg-blue-600 hover:bg-blue-500 p-3 rounded-xl text-white font-bold">
+            Generate Image
+        </button>
+
+        <div id="imageResult" class="mt-6 text-center text-gray-400">
+            Hasil gambar akan muncul di sini.
+        </div>
+    </div>
+</div>
+
 </div>  
     <!-- Interactive Modal Container -->
     <div id="infoModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
