@@ -463,10 +463,23 @@
         }
 
         // Menu Click Handler (Clean UI placeholder without fake AI simulation)
-        function handleMenuClick(menuName, description) {
-            showToast(`Membuka modul ${menuName}...`);
-            openModal(`Fitur ${menuName}`, `${description}\n\n[Status UI]: Modul ini aktif di UI. Anda dapat menghubungkan fungsi fetch() API endpoint backend pada langkah selanjutnya.`);
-        }
+    function handleMenuClick(menuName, description) {
+    if (menuName === 'AI Chat') {
+        openChat();
+        return;
+    }
+
+    showToast(`Membuka modul ${menuName}...`);
+    openModal(`Fitur ${menuName}`, description);
+}
+
+function openChat() {
+    document.getElementById('chatWindow').classList.remove('hidden');
+}
+
+function closeChat() {
+    document.getElementById('chatWindow').classList.add('hidden');
+}
 
         // Toast Notification Function
         const toast = document.getElementById('toast');
