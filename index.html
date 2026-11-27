@@ -492,15 +492,16 @@
         }
 
         // Menu Click Handler (Clean UI placeholder without fake AI simulation)
-    function handleMenuClick(menuName, description) {
-    if (menuName === 'AI Chat') {
+    
+function handleMenuClick(menuName, description) {
+    if (menuName.includes('Chat')) {
         openChat();
         return;
     }
 
-    if (menuName === 'AI Image') {
-    openImage();
-    return;
+    if (menuName.includes('Image')) {
+        openImage();
+        return;
     }
 
     showToast(`Membuka modul ${menuName}...`);
@@ -514,6 +515,7 @@ function openImage() {
 function closeImage() {
     document.getElementById('imageWindow').classList.add('hidden');
 }
+
 // RAMXZ AI CHAT - GEMINI CONNECTION
 const chatForm = document.getElementById('chatForm');
 const chatInput = document.getElementById('chatInput');
