@@ -209,8 +209,15 @@
             </div>
 
             <!-- Card 2: AI Image -->
-            <div onclick="openImage()" class="glass-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer group">
-                <div>
+            function openImage() {
+    const imageWindow = document.getElementById('imageWindow');
+
+    if (imageWindow) {
+        imageWindow.classList.remove('hidden');
+    } else {
+        alert('AI Image window tidak ditemukan!');
+    }
+}
                     <div class="w-12 h-12 rounded-xl bg-blue-950/80 border border-blue-500/40 flex items-center justify-center mb-5 group-hover:border-cyan-400 group-hover:bg-blue-900/50 transition-all">
                         <i data-lucide="image" class="w-6 h-6 text-cyan-400 group-hover:scale-110 transition-transform"></i>
                     </div>
