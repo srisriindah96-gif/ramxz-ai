@@ -535,8 +535,7 @@
         }
 
         // Menu Click Handler (Clean UI placeholder without fake AI simulation)
-    
-function handleMenuClick(menuName, description) {
+    function handleMenuClick(menuName, description) {
     if (menuName.includes('Chat')) {
         openChat();
         return;
@@ -547,9 +546,15 @@ function handleMenuClick(menuName, description) {
         return;
     }
 
+    if (menuName.includes('Video')) {
+        openVideo();
+        return;
+    }
+
     showToast(`Membuka modul ${menuName}...`);
     openModal(`Fitur ${menuName}`, description);
-}
+    }
+
 
 function openImage() {
     document.getElementById('imageWindow').classList.remove('hidden');
